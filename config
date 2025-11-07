@@ -1,0 +1,35 @@
+#archivo netplan
+
+network:
+  ethernets:
+    ens18:
+      dhcp4: true
+    ens19:
+      addresses:
+        - 10.33.198.50/29
+      nameservers:
+        addresses: [10.33.195.112, 10.33.198.49]
+      routes:
+        - to: 10.33.198.48/29
+          via: 10.33.198.49
+          metric: 200
+  version: 2
+  
+  
+#archivo dhcp.conf
+
+option domain-name "mriffo.ilab.cl";
+option domain-name-servers 10.33.198.49, 10.33.195.112;
+
+default-lease-time 600;
+max-lease-time 7200;
+
+subnet 10.33.198.48 netmask 255.255.255.248 {
+  range 10.33.198.51 10.33.198.54;
+  option routers 10.33.198.49;
+  option subnet-mask 255.255.255.248;
+  option broadcast-address 10.33.198.55;
+}
+
+#10.33.195.112 red del laboratorio
+ddns-update-style none;
